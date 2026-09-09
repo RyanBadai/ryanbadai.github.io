@@ -1,71 +1,380 @@
+/* ==========================================================================
+   Material Design 3 (M3) Design System & Styles
+   Constraint: Color palette & font sizes preserved strictly from original.
+   ========================================================================== */
+
+:root {
+  /* --- M3 Semantic Color Roles (Mapped strictly to existing palette) --- */
+  --md-sys-color-primary: #ef4444;                 /* red-500 */
+  --md-sys-color-primary-variant: #dc2626;         /* red-600 */
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #fef2f2;       /* red-50 */
+  --md-sys-color-on-primary-container: #991b1b;    /* red-800 */
+  --md-sys-color-primary-tonal: #fee2e2;           /* red-100 */
+
+  --md-sys-color-surface: #ffffff;
+  --md-sys-color-surface-dim: #f9fafb;             /* gray-50 */
+  --md-sys-color-surface-container-low: #f9fafb;   /* gray-50 */
+  --md-sys-color-surface-container: #f3f4f6;       /* gray-100 */
+  --md-sys-color-surface-container-high: #e5e7eb;  /* gray-200 */
+  --md-sys-color-surface-container-highest: #e5e7eb;
+
+  --md-sys-color-outline: #d1d5db;                 /* gray-300 */
+  --md-sys-color-outline-variant: #e5e7eb;         /* gray-200 */
+
+  --md-sys-color-on-surface: #111827;              /* gray-900 */
+  --md-sys-color-on-surface-variant: #4b5563;      /* gray-600 */
+  --md-sys-color-on-surface-subtle: #6b7280;       /* gray-500 */
+
+  /* --- M3 Elevation Levels --- */
+  --md-sys-elevation-0: none;
+  --md-sys-elevation-1: 0px 1px 3px 1px rgba(0, 0, 0, 0.07), 0px 1px 2px 0px rgba(0, 0, 0, 0.04);
+  --md-sys-elevation-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.08), 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  --md-sys-elevation-3: 0px 4px 12px 3px rgba(0, 0, 0, 0.10), 0px 1px 3px 0px rgba(0, 0, 0, 0.06);
+
+  /* --- M3 Shape Tokens --- */
+  --md-sys-shape-corner-xs: 4px;
+  --md-sys-shape-corner-sm: 8px;
+  --md-sys-shape-corner-md: 12px;
+  --md-sys-shape-corner-lg: 16px;
+  --md-sys-shape-corner-xl: 28px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* --- M3 Motion Curves --- */
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-duration-short: 200ms;
+  --md-sys-motion-duration-medium: 300ms;
+}
+
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--md-sys-color-surface-dim);
+  color: var(--md-sys-color-on-surface);
+  -webkit-tap-highlight-color: transparent;
 }
+
+/* ==========================================================================
+   Mobile M3 Top App Bar
+   ========================================================================== */
+.m3-top-app-bar {
+  height: 64px;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  transition: box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.m3-top-app-bar.scrolled {
+  box-shadow: var(--md-sys-elevation-2);
+}
+
+/* M3 Standard Icon Button */
+.m3-icon-button {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface);
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+  position: relative;
+  overflow: hidden;
+}
+
+.m3-icon-button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.m3-icon-button:active {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   M3 Navigation Drawer (Desktop Persistent & Mobile Modal)
+   ========================================================================== */
+#sidebar {
+  border-right: 1px solid var(--md-sys-color-outline-variant);
+  background-color: var(--md-sys-color-surface);
+  transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+}
+
+@media (max-width: 1023px) {
+  #sidebar {
+    border-top-right-radius: var(--md-sys-shape-corner-xl);
+    border-bottom-right-radius: var(--md-sys-shape-corner-xl);
+    box-shadow: var(--md-sys-elevation-3);
+    width: min(320px, 85vw);
+  }
+}
+
+/* M3 Navigation Drawer Destination Item */
+.nav-link {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px 0 20px;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.nav-link:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+  color: var(--md-sys-color-on-surface);
+}
+
+/* M3 Active Destination Indicator */
 .nav-link.active {
-  color: #ef4444; /* red-500 */
-  background-color: #fef2f2; /* red-50 */
+  background-color: var(--md-sys-color-primary-container) !important;
+  color: var(--md-sys-color-primary-variant) !important;
+  font-weight: 600;
 }
-.nav-link.active::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background-color: #ef4444; /* red-500 */
-  border-radius: 0 4px 4px 0;
+
+.nav-link.active .nav-icon {
+  color: var(--md-sys-color-primary);
 }
-.skill-bar-fill {
-  background-color: #ef4444;
+
+.nav-link .nav-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
 }
+
+.nav-link:active .nav-icon {
+  transform: scale(0.92);
+}
+
+/* ==========================================================================
+   M3 Cards (Outlined & Elevated)
+   ========================================================================== */
+.m3-card-outlined {
+  background-color: var(--md-sys-color-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-lg);
+  transition: all var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.m3-card-outlined:hover {
+  border-color: var(--md-sys-color-outline);
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+.m3-card-elevated {
+  background-color: var(--md-sys-color-surface);
+  border-radius: var(--md-sys-shape-corner-lg);
+  box-shadow: var(--md-sys-elevation-1);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  transition: all var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.m3-card-elevated:hover {
+  box-shadow: var(--md-sys-elevation-2);
+  transform: translateY(-2px);
+}
+
+/* Project Card specifics */
+.project-card {
+  transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.project-card:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 4px;
+  border-radius: var(--md-sys-shape-corner-lg);
+}
+
+/* ==========================================================================
+   M3 Filter Chips
+   ========================================================================== */
+.m3-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--md-sys-shape-corner-sm);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  width: auto;
+  min-width: max-content;
+  border: 1px solid var(--md-sys-color-outline);
+  background-color: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  transition: all var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+  position: relative;
+}
+
+.m3-filter-chip:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+  color: var(--md-sys-color-on-surface);
+}
+
+.m3-filter-chip.active {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-primary-variant);
+  border-color: var(--md-sys-color-primary-tonal);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   M3 Linear Progress Indicator (Skills)
+   ========================================================================== */
+.m3-linear-progress {
+  width: 100%;
+  height: 6px;
+  background-color: var(--md-sys-color-surface-container-high);
+  border-radius: var(--md-sys-shape-corner-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.m3-linear-progress-fill {
+  height: 100%;
+  background-color: var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-full);
+  transition: width 0.8s var(--md-sys-motion-easing-standard);
+}
+
+/* ==========================================================================
+   M3 Timeline (Experience)
+   ========================================================================== */
 .timeline-item::before {
   content: '';
   position: absolute;
-  width: 1px;
-  background-color: #d1d5db; /* gray-300 */
-  top: 2rem;
-  bottom: -2rem;
-  left: 1.25rem;
+  width: 2px;
+  background-color: var(--md-sys-color-outline-variant);
+  top: 2.25rem;
+  bottom: -1rem;
+  left: 1.15rem;
   z-index: 0;
 }
+
+@media (max-width: 639px) {
+  .timeline-item::before {
+    left: 1.15rem;
+  }
+}
+
 .timeline-item:last-child::before {
   display: none;
 }
+
+.timeline-node {
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+/* ==========================================================================
+   M3 Dialog / Modal (Project Detail)
+   ========================================================================== */
+#project-modal-backdrop {
+  backdrop-filter: blur(6px);
+  background-color: rgba(0, 0, 0, 0.6);
+  transition: opacity var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+}
+
+#project-modal-card {
+  border-radius: var(--md-sys-shape-corner-xl);
+  box-shadow: var(--md-sys-elevation-3);
+  opacity: 0;
+  transform: scale(0.94) translateY(12px);
+  transition: opacity var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
+              transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+@media (max-width: 639px) {
+  #project-modal-card {
+    border-radius: var(--md-sys-shape-corner-lg);
+    max-height: 92vh;
+  }
+}
+
+/* M3 Button */
+.m3-btn-filled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-weight: 600;
+  box-shadow: var(--md-sys-elevation-1);
+  transition: all var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.m3-btn-filled:hover {
+  background-color: var(--md-sys-color-primary-variant);
+  box-shadow: var(--md-sys-elevation-2);
+  transform: translateY(-1px);
+}
+
+.m3-btn-filled:active {
+  transform: translateY(0);
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+/* ==========================================================================
+   Image Thumbnails & Lightbox
+   ========================================================================== */
+.equal-img {
+  width: 100%;
+  aspect-ratio: 800 / 533;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--md-sys-shape-corner-md);
+  cursor: pointer;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  box-shadow: var(--md-sys-elevation-1);
+  transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.equal-img:hover {
+  transform: scale(1.02);
+  box-shadow: var(--md-sys-elevation-2);
+}
+
+#lightbox {
+  backdrop-filter: blur(8px);
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+#lightbox-img {
+  user-select: none;
+  border-radius: var(--md-sys-shape-corner-md);
+}
+
+/* ==========================================================================
+   General Utilities & Animations
+   ========================================================================== */
 .profile-picture {
   object-fit: cover;
   object-position: center;
 }
 
 .typed-cursor {
-  color: #ef4444;
+  color: var(--md-sys-color-primary);
   animation: typedjsBlink 0.7s infinite;
 }
+
 @keyframes typedjsBlink {
   50% {
     opacity: 0;
   }
-}
-
-.equal-img {
-  width: 100%;
-  aspect-ratio: 800 / 533;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 0.5rem;
-  cursor: pointer;
-  border: 1px solid #e5e7eb;
-  box-shadow:
-    0 4px 6px -1px rgba(0, 0, 0, 0.1),
-    0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  transition: all 0.3s ease;
-}
-
-#lightbox {
-  backdrop-filter: blur(6px);
-}
-
-#lightbox-img {
-  user-select: none;
 }
 
 ul.a {
@@ -73,26 +382,30 @@ ul.a {
   list-style-type: disc;
 }
 
-/* Ensure consistent anchor scrolling for fixed sidebar */
 main section {
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: 5rem;
 }
 
-/* Project Modal — styled to match Experience section cards */
-#project-modal-card {
-  /* border-radius, shadow, and transition match .bg-white.rounded-lg.shadow-md in Experience */
-  border-radius: 0.5rem;          /* = rounded-lg */
-  box-shadow:
-    0 4px 6px -1px rgba(0, 0, 0, 0.1),
-    0 2px 4px -1px rgba(0, 0, 0, 0.06); /* = shadow-md */
-  /* animation state (also set inline for immediate reset) */
-  opacity: 0;
-  transform: scale(0.9) translateY(1rem);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  max-height: 90vh;
-  overflow-y: auto;
+@media (min-width: 1024px) {
+  main section {
+    scroll-margin-top: 2rem;
+  }
 }
 
-.project-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+/* Focus Visible for Accessibility */
+:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
