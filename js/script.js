@@ -217,6 +217,49 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+// --- Experience Detail Dialog Logic ---
+const experienceModal = document.getElementById('experience-modal');
+const experienceModalTitle = document.getElementById('experience-modal-title');
+const experienceModalBody = document.getElementById('experience-modal-body');
+
+function openExperienceModal(type, index) {
+  const template = document.getElementById('tpl-' + type);
+  const item = template && template.content.querySelectorAll('.timeline-item')[index];
+  const card = item && item.querySelector('.m3-card-elevated');
+  if (!experienceModal || !card) return;
+
+  experienceModalTitle.textContent = type === 'work' ? 'Work Experience' : 'Training Experience';
+  experienceModalBody.replaceChildren(card.cloneNode(true));
+  experienceModalBody.querySelectorAll('.equal-img').forEach((img) => {
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+  });
+
+  experienceModal.classList.remove('hidden');
+  experienceModal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeExperienceModal() {
+  if (!experienceModal) return;
+  experienceModal.style.display = 'none';
+  experienceModal.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('[data-exp]').forEach((button) => {
+  button.addEventListener('click', () => openExperienceModal(button.dataset.exp, Number(button.dataset.index)));
+});
+
+document.getElementById('experience-modal-close')?.addEventListener('click', closeExperienceModal);
+document.getElementById('experience-modal-backdrop')?.addEventListener('click', closeExperienceModal);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && experienceModal && experienceModal.style.display === 'flex' &&
+    (!lightbox || lightbox.classList.contains('hidden'))) {
+    closeExperienceModal();
+  }
+});
+
 // --- Lightbox Logic ---
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
@@ -247,27 +290,23 @@ function updateLightbox() {
   }
 }
 
-// Event Listeners for Images in Experience Section
-document.querySelectorAll('#experience .equal-img').forEach((img) => {
-  img.addEventListener('click', (e) => {
-    const parentGrid = e.target.closest('.grid');
-    if (parentGrid) {
-      const siblingImages = parentGrid.querySelectorAll('.equal-img');
-      openLightbox(e.target, siblingImages);
-    }
-  });
-  img.setAttribute('tabindex', '0');
-  img.setAttribute('role', 'button');
-  img.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      const parentGrid = e.target.closest('.grid');
-      if (parentGrid) {
-        const siblingImages = parentGrid.querySelectorAll('.equal-img');
-        openLightbox(e.target, siblingImages);
-      }
-    }
-  });
+// Event delegation for images in the Experience dialog (templates are injected on demand)
+function galleryOf(img) {
+  const parentGrid = img.closest('.grid');
+  return parentGrid ? parentGrid.querySelectorAll('.equal-img') : [img];
+}
+
+document.addEventListener('click', (e) => {
+  const img = e.target.closest('.equal-img');
+  if (img) openLightbox(img, galleryOf(img));
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const img = e.target.closest && e.target.closest('.equal-img');
+  if (!img) return;
+  e.preventDefault();
+  openLightbox(img, galleryOf(img));
 });
 
 if (prevBtn) {
@@ -290,7 +329,8 @@ const closeLightbox = () => {
   if (!lightbox) return;
   lightbox.classList.add('hidden');
   lightbox.style.display = 'none';
-  document.body.style.overflow = '';
+  const dialogOpen = experienceModal?.style.display === 'flex' || projectModal?.style.display === 'flex';
+  document.body.style.overflow = dialogOpen ? 'hidden' : '';
 };
 
 if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
