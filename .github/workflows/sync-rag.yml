@@ -41,9 +41,23 @@ jobs:
           cp target/x86_64-unknown-linux-musl/release/rag-server ./rag-server
           cargo run --release --bin indexer -- --input ../website/index.html --output vectors.json
 
-      - name: 6. Push Binary & Vectors ke Hugging Face Space
+      - name: 6. Upload Binary & Vectors ke Hugging Face Space
         working-directory: hf-space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
+          pip install -q huggingface_hub
+          python3 -c '
+          from huggingface_hub import HfApi
+          api = HfApi()
+          for fname in ["rag-server", "vectors.json"]:
+              api.upload_file(
+                  path_or_fileobj=fname,
+                  path_in_repo=fname,
+                  repo_id="RyanBadai/RAG-Rust-Personal",
+                  repo_type="space",
+              )
+          '
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add rag-server vectors.json
