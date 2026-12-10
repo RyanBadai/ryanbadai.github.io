@@ -1,0 +1,51 @@
+name: Build & Sync RAG Chatbot to HF Space
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+  workflow_dispatch:
+
+jobs:
+  build-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Checkout Website Repo
+        uses: actions/checkout@v4
+        with:
+          path: website
+
+      - name: 2. Checkout Hugging Face Space Repo
+        run: |
+          git clone https://RyanBadai:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/RyanBadai/RAG-Rust-Personal
+
+      - name: 3. Install Rust & Target musl
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl
+
+      - name: 4. Cache Cargo Build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: hf-space
+
+      - name: 5. Build Static Server Binary & Generate Vectors
+        working-directory: hf-space
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          # Build server dengan target musl agar berjalan di Debian HF Space
+          cargo build --release --target x86_64-unknown-linux-musl --bin rag-server
+          cp target/x86_64-unknown-linux-musl/release/rag-server ./rag-server
+          
+          # Jalankan indexer untuk membuat vectors.json dari index.html
+          cargo run --release --bin indexer -- --input ../website/index.html --output vectors.json
+
+      - name: 6. Push Binary & Vectors ke Hugging Face Space
+        working-directory: hf-space
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add rag-server vectors.json
+          git diff --staged --quiet || (git commit -m "chore: update rag-server and vectors.json" && git push)
