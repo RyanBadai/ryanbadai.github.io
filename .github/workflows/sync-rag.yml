@@ -18,7 +18,7 @@ jobs:
 
       - name: 2. Checkout Hugging Face Space Repo
         run: |
-          git clone https://RyanBadai:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/RyanBadai/RAG-Rust-Personal
+          git clone https://RyanBadai:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/RyanBadai/RAG-Rust-Personal hf-space
 
       - name: 3. Install Rust & Target musl
         uses: dtolnay/rust-toolchain@stable
