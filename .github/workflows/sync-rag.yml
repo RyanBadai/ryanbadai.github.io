@@ -34,12 +34,11 @@ jobs:
         working-directory: hf-space
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CC_x86_64_unknown_linux_musl: musl-gcc
         run: |
-          # Build server dengan target musl agar berjalan di Debian HF Space
+          sudo apt-get update && sudo apt-get install -y musl-tools
           cargo build --release --target x86_64-unknown-linux-musl --bin rag-server
           cp target/x86_64-unknown-linux-musl/release/rag-server ./rag-server
-          
-          # Jalankan indexer untuk membuat vectors.json dari index.html
           cargo run --release --bin indexer -- --input ../website/index.html --output vectors.json
 
       - name: 6. Push Binary & Vectors ke Hugging Face Space
